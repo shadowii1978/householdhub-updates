@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shadowii1978.github.io/householdhub-updates/sitemap.xml
