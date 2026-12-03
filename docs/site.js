@@ -6,7 +6,7 @@ var TRIAL_URL = "";
 // The price as you want it shown, e.g. "$39 one time". Leave "" to hide it.
 var PRICE = "";
 // Reviews: your Google Form for reviews (SELLER-GUIDE 4g). Leave url "" until you have it; the form stays hidden.
-var REVIEW_FORM = {url: "", rating: "", text: "", name: "", email: ""};
+var REVIEW_FORM = {url: "https://docs.google.com/forms/d/e/1FAIpQLSeV6MG6kXGPn8gAlf2vlaC9QgB5Hcg0W3aOahzIfBk0Rq5D9Q/formResponse", rating: "entry.1296465324", text: "entry.287816150", name: "entry.456286172", email: "entry.876923293"};
 // ============================================
 (function () {
   document.querySelectorAll("[data-buy]").forEach(function (a) {
