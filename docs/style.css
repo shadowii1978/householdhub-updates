@@ -42,3 +42,5 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 footer .in{max-width:1100px;margin:0 auto;padding:22px 20px;display:flex;gap:18px;flex-wrap:wrap}
 footer .in span{margin-right:auto}
+
+.steps .num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#3b0764;font-weight:800;font-size:22px;margin-bottom:10px}
