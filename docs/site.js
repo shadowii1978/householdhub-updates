@@ -5,6 +5,8 @@ var BUY_URL = "";
 var TRIAL_URL = "";
 // The price as you want it shown, e.g. "$39 one time". Leave "" to hide it.
 var PRICE = "";
+// Reviews: your Google Form for reviews (SELLER-GUIDE 4g). Leave url "" until you have it; the form stays hidden.
+var REVIEW_FORM = {url: "", rating: "", text: "", name: "", email: ""};
 // ============================================
 (function () {
   document.querySelectorAll("[data-buy]").forEach(function (a) {
@@ -15,4 +17,32 @@ var PRICE = "";
   });
   document.querySelectorAll("[data-price]").forEach(function (e) { if (PRICE) e.textContent = PRICE; else e.hidden = true; });
   var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
+})();
+// Reviews you've approved (in reviews.json) on the home page; the review form when it's set up.
+(function () {
+  var box = document.querySelector("[data-reviews]");
+  if (box) {
+    fetch("reviews.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (list) {
+      if (!Array.isArray(list) || !list.length) return;
+      box.textContent = "";
+      list.forEach(function (rv) {
+        var c = document.createElement("div"); c.className = "card";
+        var st = document.createElement("div"); st.setAttribute("aria-label", (rv.stars || 5) + " out of 5 stars");
+        st.textContent = "\u2605\u2605\u2605\u2605\u2605".slice(0, rv.stars || 5) + "\u2606\u2606\u2606\u2606\u2606".slice(0, 5 - (rv.stars || 5));
+        st.style.cssText = "color:#eab308;font-size:20px;letter-spacing:2px";
+        var t = document.createElement("p"); t.textContent = "\u201C" + (rv.text || "") + "\u201D"; t.style.cssText = "margin:8px 0;color:inherit";
+        var who = document.createElement("p"); who.textContent = rv.name ? "\u2014 " + rv.name : ""; who.style.cssText = "margin:0;font-weight:700";
+        c.appendChild(st); c.appendChild(t); c.appendChild(who); box.appendChild(c);
+      });
+    }).catch(function () {});
+  }
+  var f = document.querySelector("[data-reviewform]");
+  if (f && REVIEW_FORM.url) {
+    f.hidden = false; var off = document.querySelector("[data-reviewform-off]"); if (off) off.hidden = true;
+    f.action = REVIEW_FORM.url;
+    f.querySelectorAll("[data-f]").forEach(function (el) { var id = REVIEW_FORM[el.getAttribute("data-f")]; if (id) el.name = id; });
+    f.addEventListener("submit", function () {
+      setTimeout(function () { f.hidden = true; var th = document.querySelector("[data-reviewthanks]"); if (th) th.hidden = false; }, 400);
+    });
+  }
 })();
