@@ -1,0 +1,28 @@
+name: Post approved reviews
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour
+  workflow_dispatch: {}      # the "Run workflow" button on GitHub's Actions tab
+  push:
+    paths: [".github/workflows/reviews.yml", "tools/update_reviews.py"]
+permissions:
+  contents: write
+concurrency: reviews
+jobs:
+  reviews:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/update_reviews.py
+      - name: Save to the website if anything changed
+        run: |
+          if ! git diff --quiet -- docs/reviews.json; then
+            git config user.name "reviews-bot"
+            git config user.email "reviews-bot@users.noreply.github.com"
+            git add docs/reviews.json
+            git commit -m "Approved reviews updated"
+            git push
+          fi
