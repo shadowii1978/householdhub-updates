@@ -54,3 +54,5 @@ footer .in span{margin-right:auto}
 .stars .starsays{margin-left:10px;color:var(--muted);font-size:15px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none!important}
+.reviewcta{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:2px solid var(--gold);margin-top:16px}
+.rvstars{color:var(--gold);font-size:34px;letter-spacing:4px;line-height:1}
