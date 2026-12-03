@@ -44,3 +44,13 @@ footer .in{max-width:1100px;margin:0 auto;padding:22px 20px;display:flex;gap:18p
 footer .in span{margin-right:auto}
 
 .steps .num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#3b0764;font-weight:800;font-size:22px;margin-bottom:10px}
+
+.stars{border:0;padding:0;margin:0;display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.stars legend{padding:0;margin-bottom:6px;font-weight:400}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{cursor:pointer;width:46px;height:46px;display:inline-block;background:no-repeat center/40px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z' fill='none' stroke='%23b08a00' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.stars label.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z' fill='%23eab308' stroke='%23b08a00' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.stars input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.stars .starsays{margin-left:10px;color:var(--muted);font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}

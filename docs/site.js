@@ -41,8 +41,21 @@ var REVIEW_FORM = {url: "https://docs.google.com/forms/d/e/1FAIpQLSeV6MG6kXGPn8g
     f.hidden = false; var off = document.querySelector("[data-reviewform-off]"); if (off) off.hidden = true;
     f.action = REVIEW_FORM.url;
     f.querySelectorAll("[data-f]").forEach(function (el) { var id = REVIEW_FORM[el.getAttribute("data-f")]; if (id) el.name = id; });
-    f.addEventListener("submit", function () {
-      setTimeout(function () { f.hidden = true; var th = document.querySelector("[data-reviewthanks]"); if (th) th.hidden = false; }, 400);
+    // Stars: outlines that fill with gold up to the one picked (and up to the one under the finger or mouse)
+    var stars = f.querySelectorAll("[data-stars] input"), labels = f.querySelectorAll("[data-stars] label"), says = f.querySelector("[data-starsays]");
+    var words = ["Tap a star", "1 star: not for us", "2 stars: it's OK", "3 stars: good", "4 stars: really good", "5 stars: love it"];
+    function paint(n) { labels.forEach(function (l, i) { l.classList.toggle("on", i < n); }); if (says) says.textContent = words[n] || words[0]; }
+    function picked() { var n = 0; stars.forEach(function (r) { if (r.checked) n = +r.value; }); return n; }
+    stars.forEach(function (r) { r.addEventListener("change", function () { paint(picked()); }); });
+    labels.forEach(function (l, i) {
+      l.addEventListener("mouseenter", function () { paint(i + 1); });
+      l.addEventListener("mouseleave", function () { paint(picked()); });
     });
+    var th = document.querySelector("[data-reviewthanks]");
+    f.addEventListener("submit", function () {
+      setTimeout(function () { f.reset(); paint(0); f.hidden = true; if (th) th.hidden = false; }, 400);  // sent: clear it
+    });
+    var again = document.querySelector("[data-reviewagain]");
+    if (again) again.addEventListener("click", function () { if (th) th.hidden = true; f.hidden = false; f.reset(); paint(0); stars[0].focus(); });
   }
 })();
