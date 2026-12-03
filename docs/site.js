@@ -6,7 +6,7 @@ var TRIAL_URL = "";
 // The price as you want it shown, e.g. "$39 one time". Leave "" to hide it.
 var PRICE = "";
 // Reviews: your Google Form for reviews (SELLER-GUIDE 4g). Leave url "" until you have it; the form stays hidden.
-var REVIEW_FORM = {url: "https://docs.google.com/forms/d/e/1FAIpQLSeV6MG6kXGPn8gAlf2vlaC9QgB5Hcg0W3aOahzIfBk0Rq5D9Q/formResponse", rating: "entry.1296465324", text: "entry.287816150", name: "entry.456286172", email: "entry.876923293"};
+var REVIEW_FORM = {url: "https://docs.google.com/forms/d/e/1FAIpQLSeV6MG6kXGPn8gAlf2vlaC9QgB5Hcg0W3aOahzIfBk0Rq5D9Q/formResponse", rating: "entry.1296465324", text: "entry.287816150", name: "entry.456286172", email: "entry.876923293", how: ""};
 // ============================================
 (function () {
   document.querySelectorAll("[data-buy]").forEach(function (a) {
@@ -41,6 +41,8 @@ var REVIEW_FORM = {url: "https://docs.google.com/forms/d/e/1FAIpQLSeV6MG6kXGPn8g
     f.hidden = false; var off = document.querySelector("[data-reviewform-off]"); if (off) off.hidden = true;
     f.action = REVIEW_FORM.url;
     f.querySelectorAll("[data-f]").forEach(function (el) { var id = REVIEW_FORM[el.getAttribute("data-f")]; if (id) el.name = id; });
+    var howBox = f.querySelector("[data-howbox]");
+    if (howBox) { if (REVIEW_FORM.how) howBox.hidden = false; else howBox.querySelectorAll("input").forEach(function (i) { i.required = false; i.disabled = true; }); }
     // Stars: outlines that fill with gold up to the one picked (and up to the one under the finger or mouse)
     var stars = f.querySelectorAll("[data-stars] input"), labels = f.querySelectorAll("[data-stars] label"), says = f.querySelector("[data-starsays]");
     var words = ["Tap a star", "1 star: not for us", "2 stars: it's OK", "3 stars: good", "4 stars: really good", "5 stars: love it"];

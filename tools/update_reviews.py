@@ -15,13 +15,23 @@ SHEET_CSV = ("https://docs.google.com/spreadsheets/d/e/2PACX-1vRdAGykR5KKzoBtZ2p
 OUT = Path(__file__).resolve().parent.parent / "docs" / "reviews.json"
 
 
+def how_label(how: str) -> str:
+    """The FTC asks that reviews from family, friends or people who got it free say so."""
+    h = how.lower()
+    if "family" in h or "friend" in h:
+        return "family or friend of the maker"
+    if "beta" in h or "free" in h:
+        return "beta tester; got a free copy"
+    return ""
+
+
 def parse(text: str) -> list:
     rows = list(csv.reader(io.StringIO(text)))
     if not rows or len(rows[0]) < 3 or rows[0][0].lstrip().startswith("<"):
         raise ValueError("the sheet didn't look right (no Stars heading), so nothing was changed")
     out = []
     for r in rows[1:]:
-        r = (r + ["", "", ""])[:3]
+        r = (r + ["", "", "", ""])[:4]
         try:
             stars = max(1, min(5, int(float(r[0].strip()))))
         except ValueError:
@@ -29,7 +39,11 @@ def parse(text: str) -> list:
         review = " ".join(r[1].split())[:1200]
         if not review:
             continue
-        out.append({"stars": stars, "text": review, "name": " ".join(r[2].split())[:60]})
+        name = " ".join(r[2].split())[:60]
+        label = how_label(r[3])
+        if label and "(" not in name:  # a label typed into the name by hand wins
+            name = f"{name} ({label})" if name else label[:1].upper() + label[1:]
+        out.append({"stars": stars, "text": review, "name": name})
     return out[::-1]  # newest first
 
 
