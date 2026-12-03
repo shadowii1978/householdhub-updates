@@ -4,6 +4,7 @@ on:
     - cron: "17 * * * *"   # every hour
   workflow_dispatch: {}      # the "Run workflow" button on GitHub's Actions tab
   push:
+    branches: [main]       # not when a release tag (v2.15.4 etc.) is published
     paths: [".github/workflows/reviews.yml", "tools/update_reviews.py"]
 permissions:
   contents: write
@@ -13,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -24,5 +27,5 @@ jobs:
             git config user.email "reviews-bot@users.noreply.github.com"
             git add docs/reviews.json
             git commit -m "Approved reviews updated"
-            git push
+            git push origin HEAD:main
           fi
