@@ -7,6 +7,9 @@ var TRIAL_URL = "";
 var PRICE = "";
 // Reviews: your Google Form for reviews (SELLER-GUIDE 4g). Leave url "" until you have it; the form stays hidden.
 var REVIEW_FORM = {url: "https://docs.google.com/forms/d/e/1FAIpQLSeV6MG6kXGPn8gAlf2vlaC9QgB5Hcg0W3aOahzIfBk0Rq5D9Q/formResponse", rating: "entry.1296465324", text: "entry.287816150", name: "entry.456286172", email: "entry.876923293", how: "entry.1573009511"};
+// Your YouTube tour, once it's up (the link from YouTube's Share button). Leave "" to hide the button.
+// It's a plain link that opens YouTube: nothing from YouTube is loaded on this site.
+var VIDEO_URL = "";
 // ============================================
 (function () {
   document.querySelectorAll("[data-buy]").forEach(function (a) {
@@ -17,6 +20,7 @@ var REVIEW_FORM = {url: "https://docs.google.com/forms/d/e/1FAIpQLSeV6MG6kXGPn8g
   });
   document.querySelectorAll("[data-price]").forEach(function (e) { if (PRICE) e.textContent = PRICE; else e.hidden = true; });
   var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
+  document.querySelectorAll("[data-video]").forEach(function (e) { if (VIDEO_URL) { e.hidden = false; var a = e.querySelector("a"); if (a) a.href = VIDEO_URL; } });
 })();
 // Reviews you've approved (in reviews.json) on the home page; the review form when it's set up.
 (function () {
