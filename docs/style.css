@@ -57,3 +57,8 @@ footer .in span{margin-right:auto}
 .reviewcta{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:2px solid var(--gold);margin-top:16px}
 .rvstars{color:var(--gold);font-size:34px;letter-spacing:4px;line-height:1}
 .betaoffer{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:2px dashed var(--gold);margin:22px 0}
+.mailpick{position:fixed;inset:0;background:rgba(10,8,20,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.mailpick .mp-card{position:relative;background:var(--card,#fff);color:inherit;border-radius:18px;padding:22px;max-width:420px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.mailpick .btn{display:block;text-align:center;margin:8px 0;width:100%;box-sizing:border-box;border:0;font:inherit;font-weight:700;cursor:pointer}
+.mailpick .mp-x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:22px;cursor:pointer;color:inherit;min-width:44px;min-height:44px}
+.mailpick .mp-to,.mailpick .mp-sub{word-break:break-all}

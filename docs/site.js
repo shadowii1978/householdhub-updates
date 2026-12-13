@@ -61,3 +61,52 @@ var REVIEW_FORM = {url: "https://docs.google.com/forms/d/e/1FAIpQLSeV6MG6kXGPn8g
     if (again) again.addEventListener("click", function () { if (th) th.hidden = true; f.hidden = false; f.reset(); paint(0); stars[0].focus(); });
   }
 })();
+// Email links: a choice of Gmail, Outlook.com, copying the address, or the computer's email program.
+// (A plain mailto link does nothing useful for someone who only uses Gmail in a web browser.)
+(function () {
+  var box = null;
+  function parse(href) {
+    var m = href.replace(/^mailto:/i, "").split("?"), q = {};
+    (m[1] || "").split("&").forEach(function (kv) { var p = kv.split("="); if (p[0]) q[p[0].toLowerCase()] = decodeURIComponent((p[1] || "").replace(/\+/g, " ")); });
+    return {to: decodeURIComponent(m[0]), subject: q.subject || "", body: q.body || ""};
+  }
+  function enc(s) { return encodeURIComponent(s); }
+  function close() { if (box) { box.remove(); box = null; } }
+  function open(a) {
+    close();
+    var e = parse(a.getAttribute("href"));
+    var gmail = "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(e.to) + "&su=" + enc(e.subject) + "&body=" + enc(e.body);
+    var outlook = "https://outlook.live.com/mail/0/deeplink/compose?to=" + enc(e.to) + "&subject=" + enc(e.subject) + "&body=" + enc(e.body);
+    box = document.createElement("div");
+    box.className = "mailpick"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Send an email");
+    box.innerHTML = '<div class="mp-card"><h3 style="margin:0 0 4px">Send an email</h3>' +
+      '<p style="margin:0 0 12px">To <b class="mp-to"></b>' + (e.subject ? '<br><span class="mp-sub"></span>' : "") + '</p>' +
+      '<a class="btn mp-g" target="_blank" rel="noopener">Open in Gmail</a>' +
+      '<a class="btn alt mp-o" target="_blank" rel="noopener">Open in Outlook.com</a>' +
+      '<button type="button" class="btn alt mp-c">Copy the email address</button>' +
+      '<a class="btn alt mp-m">Use my email app</a>' +
+      '<p class="mp-done" role="status" style="margin:8px 0 0;min-height:1.4em"></p>' +
+      '<button type="button" class="mp-x" aria-label="Close">✕</button></div>';
+    box.querySelector(".mp-to").textContent = e.to;
+    if (e.subject) box.querySelector(".mp-sub").textContent = "Subject: " + e.subject;
+    box.querySelector(".mp-g").href = gmail;
+    box.querySelector(".mp-o").href = outlook;
+    box.querySelector(".mp-m").href = a.getAttribute("href");
+    box.querySelector(".mp-c").onclick = function () {
+      var done = box.querySelector(".mp-done"), text = e.to;
+      function ok() { done.textContent = "Copied " + text + ". Paste it into your email."; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () { done.textContent = text; });
+      else { done.textContent = text; }
+    };
+    box.querySelector(".mp-x").onclick = close;
+    box.addEventListener("click", function (ev) { if (ev.target === box) close(); });
+    document.body.appendChild(box);
+    box.querySelector(".mp-g").focus();
+  }
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="mailto:"]');
+    if (!a || (box && box.contains(a))) return;
+    ev.preventDefault(); open(a);
+  });
+})();
