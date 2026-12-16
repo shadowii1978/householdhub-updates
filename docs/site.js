@@ -4,7 +4,7 @@ var BUY_URL = "";
 // Your free-trial download link (a $0 Gumroad product with the same installers; SELLER-GUIDE 4e). Leave "" until you have it.
 var TRIAL_URL = "";
 // The price as you want it shown, e.g. "$39 one time". Leave "" to hide it.
-var PRICE = "";
+var PRICE = "$39";
 // Reviews: your Google Form for reviews (SELLER-GUIDE 4g). Leave url "" until you have it; the form stays hidden.
 var REVIEW_FORM = {url: "https://docs.google.com/forms/d/e/1FAIpQLSeV6MG6kXGPn8gAlf2vlaC9QgB5Hcg0W3aOahzIfBk0Rq5D9Q/formResponse", rating: "entry.1296465324", text: "entry.287816150", name: "entry.456286172", email: "entry.876923293", how: "entry.1573009511"};
 // Your YouTube tour, once it's up (the link from YouTube's Share button). Leave "" to hide the button.
@@ -58,9 +58,18 @@ var VIDEO_URL = "";
       l.addEventListener("mouseleave", function () { paint(picked()); });
     });
     var th = document.querySelector("[data-reviewthanks]");
+    var sink = document.querySelector('iframe[name="hh_rv_sink"]');
+    var sending = false, timer = null;
+    function sent() {
+      if (!sending) return;
+      sending = false; clearTimeout(timer);
+      f.reset(); paint(0); f.hidden = true; if (th) th.hidden = false;
+    }
     f.addEventListener("submit", function () {
-      setTimeout(function () { f.reset(); paint(0); f.hidden = true; if (th) th.hidden = false; }, 400);  // sent: clear it
+      sending = true;
+      clearTimeout(timer); timer = setTimeout(sent, 10000);  // wait for the form's hidden page; show the thanks after 10 s at most
     });
+    if (sink) sink.addEventListener("load", sent);
     var again = document.querySelector("[data-reviewagain]");
     if (again) again.addEventListener("click", function () { if (th) th.hidden = true; f.hidden = false; f.reset(); paint(0); stars[0].focus(); });
   }
