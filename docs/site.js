@@ -13,13 +13,25 @@ var WAITLIST_FORM = {url: "", email: ""};
 // It's a plain link that opens YouTube: nothing from YouTube is loaded on this site.
 var VIDEO_URL = "";
 // ============================================
+// Show the waitlist card, scroll to it, focus its button and flash it.
+function hhShowWaitlist(ev) {
+  if (ev) ev.preventDefault();
+  var card = document.querySelector("[data-waitlist]");
+  if (!card) return;
+  card.hidden = false;
+  try { history.replaceState(null, "", "#waitlist"); } catch (e) {}
+  var target = card.querySelector("[data-waitlist-mail]:not([hidden]) a") || card.querySelector("[data-waitlist-form]:not([hidden]) input");
+  card.scrollIntoView({behavior: "smooth", block: "center"});
+  card.classList.remove("wlflash"); void card.offsetWidth; card.classList.add("wlflash");
+  if (target) setTimeout(function () { try { target.focus({preventScroll: true}); } catch (e) { target.focus(); } }, 400);
+}
 (function () {
   var wlLink = document.querySelector("[data-waitlist]") ? "#waitlist" : "./#waitlist";
   document.querySelectorAll("[data-buy]").forEach(function (a) {
-    if (BUY_URL) { a.href = BUY_URL; } else { a.href = wlLink; a.textContent = "Tell me when it's ready"; }
+    if (BUY_URL) { a.href = BUY_URL; } else { a.href = wlLink; a.textContent = "Tell me when it's ready"; if (wlLink === "#waitlist") a.addEventListener("click", hhShowWaitlist); }
   });
   document.querySelectorAll("[data-trial]").forEach(function (a) {
-    if (TRIAL_URL) { a.href = TRIAL_URL; } else { a.href = wlLink; a.textContent = "Tell me when the trial opens"; }
+    if (TRIAL_URL) { a.href = TRIAL_URL; } else { a.href = wlLink; a.textContent = "Tell me when the trial opens"; if (wlLink === "#waitlist") a.addEventListener("click", hhShowWaitlist); }
   });
   document.querySelectorAll("[data-price]").forEach(function (e) { if (PRICE) e.textContent = PRICE; else e.hidden = true; });
   var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
@@ -179,8 +191,8 @@ var VIDEO_URL = "";
   var on = !BUY_URL || !TRIAL_URL;
   card.hidden = !on;
   if (!on) return;
-  if (location.hash === "#waitlist") setTimeout(function () { card.scrollIntoView(); }, 60);
   var form = card.querySelector("[data-waitlist-form]"), mail = card.querySelector("[data-waitlist-mail]"), thanks = card.querySelector("[data-waitlist-thanks]");
+  if (location.hash === "#waitlist") setTimeout(function () { hhShowWaitlist(); }, 60);
   if (!WAITLIST_FORM.url || !form) { if (form) form.hidden = true; if (mail) mail.hidden = false; return; }
   if (mail) mail.hidden = true;
   form.hidden = false;
