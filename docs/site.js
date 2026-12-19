@@ -125,3 +125,47 @@ var VIDEO_URL = "";
     ev.preventDefault(); open(a);
   });
 })();
+// Tap a picture to see it bigger: phones show the screenshots small.
+(function () {
+  var shots = Array.prototype.slice.call(document.querySelectorAll("img.shot")).filter(function (img) {
+    return !/\.svg(\?|$)/i.test(img.getAttribute("src") || "");
+  });
+  if (!shots.length) return;
+  var box = null, last = null;
+  function close() {
+    if (!box) return;
+    box.remove(); box = null;
+    document.documentElement.style.overflow = "";
+    if (last && last.focus) last.focus();
+  }
+  function open(img) {
+    close();
+    last = img;
+    box = document.createElement("div"); box.className = "zoombox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Large picture");
+    var top = document.createElement("div"); top.className = "zoomtop";
+    var tip = document.createElement("span"); tip.textContent = "Pinch or scroll to look around";
+    var x = document.createElement("button"); x.type = "button"; x.className = "zoomx"; x.setAttribute("aria-label", "Close"); x.textContent = "\u2715";
+    top.appendChild(tip); top.appendChild(x);
+    var sc = document.createElement("div"); sc.className = "zoomscroll";
+    var big = document.createElement("img"); big.src = img.currentSrc || img.src; big.alt = img.alt || "";
+    big.style.width = (img.naturalWidth || img.width || 600) + "px";
+    sc.appendChild(big);
+    box.appendChild(top); box.appendChild(sc);
+    box.addEventListener("click", function (ev) { if (ev.target === box || ev.target === sc) close(); });
+    x.addEventListener("click", close);
+    document.body.appendChild(box);
+    document.documentElement.style.overflow = "hidden";
+    x.focus();
+  }
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
+  shots.forEach(function (img) {
+    var wrap = document.createElement("span"); wrap.className = "zoomwrap";
+    img.parentNode.insertBefore(wrap, img); wrap.appendChild(img);
+    img.setAttribute("role", "button"); img.setAttribute("tabindex", "0"); img.setAttribute("aria-label", "Enlarge picture. " + (img.alt || ""));
+    img.addEventListener("click", function () { open(img); });
+    img.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(img); } });
+    var b = document.createElement("button"); b.type = "button"; b.className = "zoombtn"; b.textContent = "Tap to enlarge"; b.tabIndex = -1;
+    b.addEventListener("click", function (ev) { ev.stopPropagation(); open(img); });
+    wrap.appendChild(b);
+  });
+})();

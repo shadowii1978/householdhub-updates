@@ -63,3 +63,13 @@ footer .in span{margin-right:auto}
 .mailpick .btn{display:block;text-align:center;margin:8px 0;width:100%;box-sizing:border-box;border:0;font:inherit;font-weight:700;cursor:pointer}
 .mailpick .mp-x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:22px;cursor:pointer;color:inherit;min-width:44px;min-height:44px}
 .mailpick .mp-to,.mailpick .mp-sub{word-break:break-all}
+/* Tap a picture to see it bigger: phones show the screenshots small. */
+.zoomwrap{position:relative;display:block}
+.zoombtn{display:none}
+@media (max-width:860px){.zoombtn{display:block;margin:8px auto 0;white-space:nowrap;background:var(--soft);color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;line-height:1.2;cursor:zoom-in}}
+img.shot{cursor:zoom-in}
+.zoombox{position:fixed;inset:0;z-index:60;background:rgba(10,8,20,.94);display:flex;flex-direction:column;color:#fff}
+.zoomtop{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;font-size:14px;flex:0 0 auto}
+.zoomx{background:#fff;color:#1a1330;border:0;border-radius:999px;min-width:44px;min-height:44px;font-size:22px;font-weight:700;line-height:1;cursor:pointer;flex:0 0 auto}
+.zoomscroll{flex:1;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;align-items:flex-start;padding:0 0 16px}
+.zoomscroll img{display:block;height:auto;max-width:none;border-radius:0;flex:0 0 auto;margin:0 auto}
