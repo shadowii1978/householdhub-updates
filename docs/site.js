@@ -36,7 +36,9 @@ var VIDEO_URL = "";
         st.style.cssText = "color:#eab308;font-size:20px;letter-spacing:2px";
         var t = document.createElement("p"); t.textContent = "\u201C" + (rv.text || "") + "\u201D"; t.style.cssText = "margin:8px 0;color:inherit";
         var who = document.createElement("p"); who.textContent = rv.name ? "\u2014 " + rv.name : ""; who.style.cssText = "margin:0;font-weight:700";
-        c.appendChild(st); c.appendChild(t); c.appendChild(who); box.appendChild(c);
+        c.appendChild(st); c.appendChild(t); c.appendChild(who);
+        if (rv.disclosure) { var how = document.createElement("p"); how.textContent = rv.disclosure; how.style.cssText = "margin:4px 0 0;font-size:14px;opacity:.8"; c.appendChild(how); }
+        box.appendChild(c);
       });
     }).catch(function () {});
   }
