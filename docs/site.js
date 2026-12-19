@@ -28,10 +28,14 @@ function hhShowWaitlist(ev) {
 (function () {
   var wlLink = document.querySelector("[data-waitlist]") ? "#waitlist" : "./#waitlist";
   document.querySelectorAll("[data-buy]").forEach(function (a) {
-    if (BUY_URL) { a.href = BUY_URL; } else { a.href = wlLink; a.textContent = "Tell me when it's ready"; if (wlLink === "#waitlist") a.addEventListener("click", hhShowWaitlist); }
+    if (BUY_URL) { a.href = BUY_URL; a.hidden = false; }
+    else if (a.hasAttribute("data-ready") && wlLink === "#waitlist") { a.hidden = true; }
+    else { a.href = wlLink; a.textContent = "Tell me when it's ready"; if (wlLink === "#waitlist") a.addEventListener("click", hhShowWaitlist); }
   });
   document.querySelectorAll("[data-trial]").forEach(function (a) {
-    if (TRIAL_URL) { a.href = TRIAL_URL; } else { a.href = wlLink; a.textContent = "Tell me when the trial opens"; if (wlLink === "#waitlist") a.addEventListener("click", hhShowWaitlist); }
+    if (TRIAL_URL) { a.href = TRIAL_URL; a.hidden = false; }
+    else if (a.hasAttribute("data-ready") && wlLink === "#waitlist") { a.hidden = true; }
+    else { a.href = wlLink; a.textContent = "Tell me when the trial opens"; if (wlLink === "#waitlist") a.addEventListener("click", hhShowWaitlist); }
   });
   document.querySelectorAll("[data-price]").forEach(function (e) { if (PRICE) e.textContent = PRICE; else e.hidden = true; });
   var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
