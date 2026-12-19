@@ -27,10 +27,10 @@
     <h1>Your whole home in one place. On your own computer.</h1>
     <p class="lead">Chores and points, meals and groceries, bills and savings, the calendar, medicine reminders and more. For a couple or a whole family, kids and pets included. It runs on a computer in your home, so your information stays home, and after a 10-minute setup you run it all from your phone.</p>
     <a class="btn" data-trial href="#">Try it free for 14 days</a><a class="btn alt" data-buy href="#">Buy Household Hub</a>
-    <p style="margin:10px 0 0"><a href="#demo">&#9654; Watch a 20-second look on a phone</a> &nbsp;·&nbsp; <a href="#try-demo">Try the free demo</a></p>
+    <p style="margin:10px 0 0"><a href="#demo">&#9654; Watch a 20-second look on a phone</a> &nbsp;·&nbsp; <a href="#try-demo">Try the free demo</a> &nbsp;·&nbsp; <a href="inside.html">Take a look inside</a></p>
     <p class="note"><b>Free 14-day trial</b> with everything included, no card needed. <b>No ads, ever</b>, not even in the trial. Then pay once: <span data-price></span>. No subscription and no account to make.</p>
   </div>
-  <img class="shot" src="img/hub.png" alt="The Household Hub home screen: a greeting, a search box, a small idea for your partner, a Christmas countdown, and colorful 3D buttons for Chores, Cookbook, Money, Calendar and the other parts, with red badges when something is waiting.">
+  <img class="shot" src="img/hub.webp" alt="The Household Hub home screen: a greeting, a search box, a small idea for your partner, a Christmas countdown, and colorful 3D buttons for Chores, Cookbook, Money, Calendar and the other parts, with red badges when something is waiting.">
 </section>
 
 <h2 id="for">Who it's for</h2>
@@ -61,6 +61,7 @@
 </div>
 
 <h2 id="what">What's in it</h2>
+<p class="note" style="margin:-8px 0 16px">Want a closer look? <a href="inside.html">Take a look inside</a>.</p>
 <div class="grid">
   <div class="card"><span class="icon" aria-hidden="true">🧹</span><h3><a href="chore-chart-app.html">Chores and points</a></h3><p>Everyone's chores, done with one tap. Points add up across the whole Hub and buy rewards you choose.</p></div>
   <div class="card"><span class="icon" aria-hidden="true">🍽️</span><h3><a href="meal-planner.html">Meals and groceries</a></h3><p>Plan the week, get the grocery list sorted by aisle, see what you can cook with what's in the pantry.</p></div>
@@ -93,15 +94,15 @@
   <div><h2>Made for real families</h2>
   <ul class="check">
     <li><b>Kids' accounts.</b> Kids mark chores done and ask for rewards; a grown-up says OK. No money or settings for them.</li>
-    <li><b>A kitchen screen.</b> Turn an old tablet into a wall display: the clock, weather, today, dinner, chores and medicine due.</li>
+    <li><b>A <a href="kitchen-screen.html">kitchen screen</a>.</b> Turn an old tablet into a wall display: the clock, weather, today, dinner, chores and medicine due.</li>
     <li><b>Easy to read.</b> Bigger text, high contrast, light or dark, and plain words. Works with screen readers.</li>
     <li><b>Help on every screen</b>, a short tour, and sample data to try it before you put in your own.</li>
   </ul></div>
-  <img class="shot" src="img/kitchen.png" alt="The kitchen screen: a large clock and date, today's calendar, tonight's dinner, and a list of chores with Done buttons.">
+  <img class="shot" src="img/kitchen.webp" alt="The kitchen screen: a large clock and date, tonight's dinner with an Open the recipe button, this week's menu, timers, and the grocery list sorted by aisle.">
 </div>
 
 <div class="two">
-  <img class="shot" src="img/cookbook.png" alt="The Cookbook's week view: tonight's dinner with buttons to cook it or mark it made, and grocery money for the week.">
+  <img class="shot" src="img/cookbook.webp" alt="The Cookbook's week view: tonight's dinner with buttons to cook it or mark it made, and grocery money for the week.">
   <div><h2>Your information stays home</h2>
   <ul class="check">
     <li>Everything is kept on <b>your</b> computer, not on our servers. We never see it.</li>
@@ -121,7 +122,7 @@
     <li><b>One phone or everyone's own.</b> Pass one phone around, or each play on your own phone and get an alert when it's your turn.</li>
     <li><b>Points that count.</b> Game wins go into the same Rewards wallet as chores, so fun pays off too.</li>
   </ul></div>
-  <img class="shot" src="img/games.png" alt="The Games page: Word Puzzle, Two Truths and a Fib, This-or-That, Guess the Price, Memory Lane and How Well Do You Know Me? for a couple, and Family Trivia, Top Answers, Scavenger Hunt, Story Chain, Forehead Guess, Dice Five, Ship, Captain and Crew, Letter Lists and Chore Race for the whole family, each showing whose turn it is.">
+  <img class="shot" src="img/games.webp" alt="The Games page: fifteen games in two groups. For you and Sam: Word Puzzle, Two Truths and a Fib, This-or-That, Guess the Price, Memory Lane and How Well Do You Know Me? For the whole family: Family Trivia, Top Answers, Scavenger Hunt, Story Chain, Forehead Guess, Dice Five, Ship, Captain and Crew, Letter Lists and Chore Race.">
 </div>
 
 <h2>What you need</h2>
@@ -162,6 +163,21 @@
 <p style="margin-top:10px">Have an idea? Tap 💡 Suggest in the Hub. Nathan reads every one.</p>
 </div>
 
+<div class="card" data-waitlist hidden id="waitlist" style="margin-top:20px">
+  <h3>Buying opens soon</h3>
+  <p>Leave your email and Nathan will send one message when Household Hub is ready to buy. Nothing else, and no newsletter. It is not on sale just yet.</p>
+  <form data-waitlist-form hidden method="post" target="hh_wl_sink" style="display:grid;gap:10px;max-width:420px">
+    <label>Your email<input data-wl-email type="email" required maxlength="120" placeholder="you@example.com" style="width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line)"></label>
+    <button class="btn" type="submit" style="font:inherit;font-weight:700;border:0;cursor:pointer;justify-self:start">Tell me when it's ready</button>
+    <p class="note" style="margin:0">Your email is sent to Nathan through a Google Form. Nothing else is collected. <a href="privacy.html">Privacy policy</a></p>
+  </form>
+  <div data-waitlist-mail>
+    <p style="margin:0 0 10px">No form to fill in. Tap the button to email Nathan with your address, and he will write back when Household Hub is ready to buy.</p>
+    <a class="btn" href="mailto:shadowdancerii1978@gmail.com?subject=Tell%20me%20when%20Household%20Hub%20is%20ready&amp;body=Hi%20Nathan%2C%20please%20tell%20me%20when%20Household%20Hub%20is%20ready%20to%20buy.">Email me when it's ready</a>
+  </div>
+  <div data-waitlist-thanks hidden role="status"><p style="margin:0"><b>Thank you!</b> Nathan will email you when Household Hub is ready.</p></div>
+  <iframe name="hh_wl_sink" title="Waitlist sending" hidden></iframe>
+</div>
 <h2>Ready?</h2>
 <p class="lead">Try everything free for 14 days. Like it? One payment of <span data-price></span>, for one household, with free updates for the version you buy.</p>
 <a class="btn" data-trial href="#">Start the free trial</a><a class="btn alt" data-buy href="#">Buy Household Hub</a>
@@ -171,6 +187,6 @@
 </main>
 <footer><div class="in"><span>© <span id="year">2026</span> Nathanial B Masterson. All rights reserved.</span>
 <a href="review.html">⭐ Leave a review</a><a href="chore-chart-app.html">Chore chart app</a><a href="meal-planner.html">Meal planner</a><a href="family-calendar-app.html">Family calendar</a><a href="bill-tracker.html">Bill tracker</a><a href="private-family-organizer.html">Private organizer</a><a href="compare.html">Compare</a><a href="faq.html">Questions</a><a href="privacy.html">Privacy policy</a><a href="refunds.html">Refund policy</a><a href="terms.html">Terms of sale</a><a href="license.html">Licence</a></div></footer>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>

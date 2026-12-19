@@ -7,16 +7,19 @@ var TRIAL_URL = "";
 var PRICE = "$39";
 // Reviews: your Google Form for reviews (SELLER-GUIDE 4g). Leave url "" until you have it; the form stays hidden.
 var REVIEW_FORM = {url: "https://docs.google.com/forms/d/e/1FAIpQLSeV6MG6kXGPn8gAlf2vlaC9QgB5Hcg0W3aOahzIfBk0Rq5D9Q/formResponse", rating: "entry.1296465324", text: "entry.287816150", name: "entry.456286172", email: "entry.876923293", how: "entry.1573009511"};
+// Waitlist: your Google Form for "tell me when it's ready" emails (email question only). Leave url "" to show the email button instead.
+var WAITLIST_FORM = {url: "", email: ""};
 // Your YouTube tour, once it's up (the link from YouTube's Share button). Leave "" to hide the button.
 // It's a plain link that opens YouTube: nothing from YouTube is loaded on this site.
 var VIDEO_URL = "";
 // ============================================
 (function () {
+  var wlLink = document.querySelector("[data-waitlist]") ? "#waitlist" : "./#waitlist";
   document.querySelectorAll("[data-buy]").forEach(function (a) {
-    if (BUY_URL) { a.href = BUY_URL; } else { a.removeAttribute("href"); a.textContent = "Coming soon"; a.setAttribute("aria-disabled", "true"); a.style.opacity = ".6"; }
+    if (BUY_URL) { a.href = BUY_URL; } else { a.href = wlLink; a.textContent = "Tell me when it's ready"; }
   });
   document.querySelectorAll("[data-trial]").forEach(function (a) {
-    if (TRIAL_URL) { a.href = TRIAL_URL; } else { a.removeAttribute("href"); a.textContent = "Free trial coming soon"; a.setAttribute("aria-disabled", "true"); a.style.opacity = ".6"; }
+    if (TRIAL_URL) { a.href = TRIAL_URL; } else { a.href = wlLink; a.textContent = "Tell me when the trial opens"; }
   });
   document.querySelectorAll("[data-price]").forEach(function (e) { if (PRICE) e.textContent = PRICE; else e.hidden = true; });
   var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
@@ -167,5 +170,58 @@ var VIDEO_URL = "";
     var b = document.createElement("button"); b.type = "button"; b.className = "zoombtn"; b.textContent = "Tap to enlarge"; b.tabIndex = -1;
     b.addEventListener("click", function (ev) { ev.stopPropagation(); open(img); });
     wrap.appendChild(b);
+  });
+})();
+// "Tell me when it's ready": shown while the buy or trial links are not set yet.
+(function () {
+  var card = document.querySelector("[data-waitlist]");
+  if (!card) return;
+  var on = !BUY_URL || !TRIAL_URL;
+  card.hidden = !on;
+  if (!on) return;
+  if (location.hash === "#waitlist") setTimeout(function () { card.scrollIntoView(); }, 60);
+  var form = card.querySelector("[data-waitlist-form]"), mail = card.querySelector("[data-waitlist-mail]"), thanks = card.querySelector("[data-waitlist-thanks]");
+  if (!WAITLIST_FORM.url || !form) { if (form) form.hidden = true; if (mail) mail.hidden = false; return; }
+  if (mail) mail.hidden = true;
+  form.hidden = false;
+  form.action = WAITLIST_FORM.url;
+  var inp = form.querySelector("[data-wl-email]");
+  if (inp && WAITLIST_FORM.email) inp.name = WAITLIST_FORM.email;
+  var sink = card.querySelector('iframe[name="hh_wl_sink"]');
+  var sending = false, timer = null;
+  function done() {
+    if (!sending) return;
+    sending = false; clearTimeout(timer); form.reset(); form.hidden = true; if (thanks) thanks.hidden = false;
+  }
+  form.addEventListener("submit", function () { sending = true; clearTimeout(timer); timer = setTimeout(done, 10000); });
+  if (sink) sink.addEventListener("load", done);
+})();
+// Tabs on the "Take a look inside" page.
+(function () {
+  document.querySelectorAll("[data-tabs]").forEach(function (box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+    function pick(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(t.getAttribute("aria-controls"));
+        if (p) p.hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { pick(tab, false); });
+      tab.addEventListener("keydown", function (ev) {
+        var n = null;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") n = tabs[(i + 1) % tabs.length];
+        if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (ev.key === "Home") n = tabs[0];
+        if (ev.key === "End") n = tabs[tabs.length - 1];
+        if (n) { ev.preventDefault(); pick(n, true); }
+      });
+    });
+    var first = tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0] || tabs[0];
+    if (first) pick(first, false);
   });
 })();
