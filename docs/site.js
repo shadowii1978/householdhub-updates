@@ -209,7 +209,12 @@ function hhShowWaitlist(ev) {
   var sending = false, timer = null;
   function done() {
     if (!sending) return;
-    sending = false; clearTimeout(timer); form.reset(); form.hidden = true; if (thanks) thanks.hidden = false;
+    sending = false; clearTimeout(timer); form.reset(); form.hidden = true;
+    if (thanks) {
+      thanks.hidden = false;
+      try { thanks.focus({preventScroll: true}); } catch (e) { thanks.focus(); }
+      thanks.scrollIntoView({behavior: "smooth", block: "center"});
+    }
   }
   form.addEventListener("submit", function () { sending = true; clearTimeout(timer); timer = setTimeout(done, 10000); });
   if (sink) sink.addEventListener("load", done);
