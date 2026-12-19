@@ -23,6 +23,8 @@ function hhShowWaitlist(ev) {
   var target = card.querySelector("[data-waitlist-mail]:not([hidden]) a") || card.querySelector("[data-waitlist-form]:not([hidden]) input");
   card.scrollIntoView({behavior: "smooth", block: "center"});
   card.classList.remove("wlflash"); void card.offsetWidth; card.classList.add("wlflash");
+  clearTimeout(hhShowWaitlist._t);
+  hhShowWaitlist._t = setTimeout(function () { card.classList.remove("wlflash"); }, 2400);
   if (target) setTimeout(function () { try { target.focus({preventScroll: true}); } catch (e) { target.focus(); } }, 400);
 }
 (function () {
@@ -211,6 +213,16 @@ function hhShowWaitlist(ev) {
   }
   form.addEventListener("submit", function () { sending = true; clearTimeout(timer); timer = setTimeout(done, 10000); });
   if (sink) sink.addEventListener("load", done);
+})();
+// Launch countdown for 3.0: same end date as the feature freeze (January 12, 2027).
+(function () {
+  var el = document.querySelector("[data-launch-days]");
+  if (!el) return;
+  var target = new Date(2027, 0, 12);
+  var now = new Date();
+  var days = Math.round((target - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+  if (days < 0) { var line = el.closest("[data-launch-line]"); if (line) line.hidden = true; return; }
+  el.textContent = days === 0 ? "That is today!" : days === 1 ? "That is 1 day away." : "That is " + days + " days away.";
 })();
 // Tabs on the "Take a look inside" page.
 (function () {

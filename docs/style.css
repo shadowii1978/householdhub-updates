@@ -62,8 +62,9 @@ footer a[href="inside.html"]:hover{background:#fde68a;text-decoration:none}
 .reviewcta{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:2px solid var(--gold);margin-top:16px}
 .rvstars{color:var(--gold);font-size:34px;letter-spacing:4px;line-height:1}
 .betaoffer{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:2px dashed var(--gold);margin:22px 0}
-@keyframes wlflash{0%{box-shadow:0 0 0 0 rgba(91,33,182,.5)}100%{box-shadow:0 0 0 18px rgba(91,33,182,0)}}
-.card.wlflash{outline:3px solid var(--accent);outline-offset:3px;animation:wlflash .8s ease-out 2}
+@keyframes wlflash{0%{outline-color:var(--accent);box-shadow:0 0 0 0 rgba(91,33,182,.45)}70%{outline-color:var(--accent);box-shadow:0 0 0 12px rgba(91,33,182,0)}100%{outline-color:transparent;box-shadow:0 0 0 16px rgba(91,33,182,0)}}
+.card.wlflash{outline:3px solid transparent;outline-offset:3px;animation:wlflash 2.2s ease-out forwards}
+.launchline{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;margin:0 0 12px;font-weight:600}
 .mailpick{position:fixed;inset:0;background:rgba(10,8,20,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .mailpick .mp-card{position:relative;background:var(--card,#fff);color:inherit;border-radius:18px;padding:22px;max-width:420px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.3)}
 .mailpick .btn{display:block;text-align:center;margin:8px 0;width:100%;box-sizing:border-box;border:0;font:inherit;font-weight:700;cursor:pointer}
