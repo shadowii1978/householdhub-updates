@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.ourhouseholdhub.com/</loc><lastmod>2026-12-29</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<url><loc>https://www.ourhouseholdhub.com/</loc><lastmod>2026-12-29</lastmod>
+<video:video><video:thumbnail_loc>https://www.ourhouseholdhub.com/img/video-demo-thumb.jpg</video:thumbnail_loc><video:title>Household Hub demo: chores, tonight's dinner and games on your phone</video:title><video:description>A 22-second silent look at Household Hub on a phone. Tick off a chore and earn points, see tonight's dinner in the Cookbook, and open the Games page. A family organizer that runs on your own home computer. Free 14-day trial.</video:description><video:content_loc>https://www.ourhouseholdhub.com/img/demo.mp4</video:content_loc><video:duration>22</video:duration><video:publication_date>2026-12-19</video:publication_date><video:family_friendly>yes</video:family_friendly><video:uploader>Household Hub</video:uploader></video:video>
+<video:video><video:thumbnail_loc>https://www.ourhouseholdhub.com/img/video-setup-thumb.jpg</video:thumbnail_loc><video:title>Put Household Hub on your phone in about 2 minutes (no app store)</video:title><video:description>A 47-second silent guide. On the home computer, open Settings, Setup and show a code. Scan it with your phone on home Wi-Fi, pick your name and sign in, then add Household Hub to your home screen. Works on iPhone and Android. No app store and no account.</video:description><video:content_loc>https://www.ourhouseholdhub.com/img/phone-setup.mp4</video:content_loc><video:duration>47</video:duration><video:publication_date>2026-12-11</video:publication_date><video:family_friendly>yes</video:family_friendly><video:uploader>Household Hub</video:uploader></video:video>
+</url>
 <url><loc>https://www.ourhouseholdhub.com/faq.html</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://www.ourhouseholdhub.com/privacy.html</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://www.ourhouseholdhub.com/refunds.html</loc><lastmod>2026-12-19</lastmod></url>
