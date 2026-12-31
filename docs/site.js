@@ -11,7 +11,7 @@ var REVIEW_FORM = {url: "https://docs.google.com/forms/d/e/1FAIpQLSeV6MG6kXGPn8g
 var WAITLIST_FORM = {url: "https://docs.google.com/forms/d/e/1FAIpQLSfjY4RJ5xH0-whj5Vp2t0UYLTrNf2jGpVQkSlw8YS2aavVnng/formResponse", email: "entry.1678599630"};
 // Your YouTube tour, once it's up (the link from YouTube's Share button). Leave "" to hide the button.
 // It's a plain link that opens YouTube: nothing from YouTube is loaded on this site.
-var VIDEO_URL = "";
+var VIDEO_URL = "https://www.youtube.com/shorts/EbAVaTlxVy4";
 // ============================================
 // Show the waitlist card, scroll to it, focus its button and flash it.
 function hhShowWaitlist(ev) {
